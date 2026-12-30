@@ -98,7 +98,7 @@ To add the field, click the Add Field button and to delete any matching fields, 
 For both the Add Field and Delete Field functions there are a number of different options that can be applied to control the updates.
 
 The options to Add a Field include: 
-- Inserting the new field before or after existing fields of the same type. For example, if you are adding a new `500` note field, you can at it before or after the existing `500` fields.
+- Inserting the new field before or after existing fields of the same type. For example, if you are adding a new `500` note field, you can add it before or after the existing `500` fields.
 - Limiting the addition of the new field to records where the field is not present or where the field and field contents are not duplicated.
 - Limiting the addition of the new field based on the presence of other criteria found in other MARC fields. For example, you can add a MARC field `655  \4$aElectronic books` to only those records that are eBooks based on the data in the `LDR` or `008`.
 
