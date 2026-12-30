@@ -114,6 +114,14 @@ Like many applications, the MarcEditor provides a `Find/Find All` function. Find
 
 **Find All**: Find all will search for your search terms entered in the Find window search box over all the pages, or all your MARC records. When you click "Find All" a new window will open listing each instance of your search terms. Double clicking a result will take you to the result in the MarcEditor.
 
+:::::::::::::::::::::::::::::::::::::::::  callout
+
+#### Closing Popup and Results Windows
+
+In the MarcEditor, the popup windows opened by `Find`/`Find All`, `Edit Shortcuts` (such as *Find Records With Duplicate Tags* and *Find Records Missing Field*), and validation tools (including *MarcValidator*) do **not** close automatically after you jump to a record or finish reviewing results. You will need to close each popup window manually when you are finished with it so that open dialogs do not pile up behind or in front of the MarcEditor.
+
+::::::::::::::::::::::::::::::::::::::::::::::::::
+
 We can use Find All to locate and review the 245 field. 
 
 :::::::::::::::::::::::::::::::::::::::  checklist
@@ -126,6 +134,7 @@ To use the Find function
 2. Select Find (*Ctrl+f will also launch the `Find` function)
 3. In the "Find what:" dialogue box enter =245
 4. Click Find All
+5. When you have finished reviewing the results, close both the Find All results window and the Find window manually.
 
 **Note:**  When using `Find` to locate instances of a specific field, make sure to include the preceding = before the field number. If there is a title such as "The Journey of 245 people", this will then show up in your search results if you search 245. If you search for =245, it will find anything with that string. If for example there is a contents note with "... =856 ..." then this will also appear in the search results. Typically the equals before the MARC tag will bring up that MARC tag. By extension, if you want to find a specific MARC field that have specific indicators, you will need to include 2 spaces after the MARC field as in =245  00.
 
@@ -146,7 +155,7 @@ The `Find Records With Duplicate Tags` function allows us to easily locate recor
 5. Click Find Records With Duplicate Tags
 6. In the dialogue box enter 245 and click OK
 
-The results list includes two records with duplicate 245 fields, # 8 and # 28. Click on Jump to Record # to be taken to the record in the MarcEditor. Once on the record you can manually delete the duplicated 245 field.
+The results list includes two records with duplicate 245 fields, # 8 and # 28. Click on Jump to Record # to be taken to the record in the MarcEditor. Once on the record you can manually delete the duplicated 245 field. Remember to close the results popup window manually once you have finished reviewing the duplicate records.
 
 :::::::::::::::::::::::::::::::::::::: instructor
 
@@ -168,7 +177,7 @@ The `Find Records Missing Field` function allows us to easily locate records wit
 4. Click Find Records Missing Field
 5. In the dialogue box enter 245 and click OK
 
-The results list will show one record missing a 245 field. Click on Jump to Record # to be taken to the record in the MarcEditor.
+The results list will show one record missing a 245 field. Click on Jump to Record # to be taken to the record in the MarcEditor. As with other Edit Shortcuts tools, this results window stays open until you close it manually.
 
 
 ::::::::::::::::::::::::::::::::::::::::::::::::::
@@ -195,15 +204,15 @@ The results list will show one record missing a 245 field. Click on Jump to Reco
 
 There are a number of validation and log reports available.
 
-- **Validate ISBNs**: When you select this report, a popup window will appear. Enter the MARC field where the ISBNs are. The report will see if these are correct. For example, if an ISBN is followed by text such ebook without  a space, then the report will highlight this. However, if there is a space between the ISBN and any text, this is considered valid as in this example, 9780190856939 (ebook). You will need to close the popup windows.
-- **Validate ISSNs**: When you select this report, a popup window will appear. Enter the MARC field where the ISSNs are. The behavior is similar to the ISBN report. The report will provide a result of errors or a message that no invalid ISSNs were found.
-- **Validate Headings**: Unlike in Connexion or OCLC's WorldShare, validating headings does not create hyperlinks. This report will compare headings to several online services. These online services are listed in the Service Status when you click on Validate Headings and select Service Status. Results will appear in a popup window. 
+- **Validate ISBNs**: When you select this report, a popup window will appear. Enter the MARC field where the ISBNs are. The report will see if these are correct. For example, if an ISBN is followed by text such ebook without a space, then the report will highlight this. However, if there is a space between the ISBN and any text, this is considered valid as in this example, 9780190856939 (ebook). You will need to close the popup windows manually when done.
+- **Validate ISSNs**: When you select this report, a popup window will appear. Enter the MARC field where the ISSNs are. The behavior is similar to the ISBN report. The report will provide a result of errors or a message that no invalid ISSNs were found. Remember to close the popup windows manually when finished.
+- **Validate Headings**: Unlike in Connexion or OCLC's WorldShare, validating headings does not create hyperlinks. This report will compare headings to several online services. These online services are listed in the Service Status when you click on Validate Headings and select Service Status. Results will appear in a popup window that must be closed manually when you are done.
 - **Manage log files**: There is no version control such as Git in MarcEdit. However, if you click on Manage Log Files -> View Current Log, you will see the entire list of actions that you have done on your file.
 
 #### MarcValidator Report
-The MarcValidator report has a couple of options of which 2 are highlighted here. Note that if you are working with a large file, it will take longer to prep the file. Once it is prepped, there is a message that says "MarcEditor file has been prepped and is awaiting validation". You can view results grouped by errors or remove invalid records automatically from your file.
+The MarcValidator report has a couple of options of which 2 are highlighted here. Note that if you are working with a large file, it will take longer to prep the file. Once it is prepped, there is a message that says "MarcEditor file has been prepped and is awaiting validation". You can view results grouped by errors or remove invalid records automatically from your file. Note that the MarcValidator dialog and its results window do not close automatically after running a check, so you will need to close them manually when finished.
 
-- **Check MARC Usings Rules File**: [The Rules file](https://github.com/reeset/marcrulesfiles/blob/master/marcrules.txt), called marcrules.txt, includes all the valid MARC fields, their valid indicators, and whether that field can be repeated. The Rules file can be modified. Once you open the MarcValidator, in the popup window, you will see the option to "Edit the Rules File". You will need to respect spaces and entry conventions by following what is already present in that text file.
+- **Check MARC Using Rules File**: [The Rules file](https://github.com/reeset/marcrulesfiles/blob/master/marcrules.txt), called marcrules.txt, includes all the valid MARC fields, their valid indicators, and whether that field can be repeated. The Rules file can be modified. Once you open the MarcValidator, in the popup window, you will see the option to "Edit the Rules File". You will need to respect spaces and entry conventions by following what is already present in that text file.
 - **Validate Record Structure**: This report checks if the MARC syntax is valid and includes a check for HTML, tabs, and smart characters.
 
 :::::::::::::::::::::::::::::::::::::::: keypoints
